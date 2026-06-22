@@ -1,8 +1,10 @@
 # Agent Skills
 
-**Production-grade engineering skills for AI coding agents.**
+**為 AI 程式設計代理打造的生產級工程技能組。**
 
-Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
+Skills 將資深工程師在開發軟體時所遵循的工作流程、品質關卡與最佳實踐加以編碼封裝，讓 AI 代理在開發的每一個階段都能一致地遵循這些做法。
+
+> 英文原版請見 [README.en.md](README.en.md)
 
 <a href="https://trendshift.io/repositories/25200" target="_blank"><img src="https://trendshift.io/api/badge/repositories/25200" alt="addyosmani%2Fagent-skills | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
@@ -10,55 +12,60 @@ Skills encode the workflows, quality gates, and best practices that senior engin
 
 ```
   DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
+ 定義階段        規劃階段        建構階段        驗證階段        審查階段        交付階段
  ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐
- │ Idea │ ───▶ │ Spec │ ───▶ │ Code │ ───▶ │ Test │ ───▶ │  QA  │ ───▶ │  Go  │
- │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
+ │ 想法 │ ───▶ │ 規格 │ ───▶ │ 程式 │ ───▶ │ 測試 │ ───▶ │ 品保 │ ───▶ │ 上線 │
+ │ 精煉 │      │ PRD  │      │ 實作 │      │ 除錯 │      │ 把關 │      │ 部署 │
  └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
   /spec          /plan          /build        /test         /review       /ship
 ```
 
 ---
 
-## Commands
+## 指令（Commands）
 
-8 slash commands that map to the development lifecycle. Each one activates the right skills automatically.
+8 個對應開發生命週期的 slash 指令，每一個都會自動啟用相應的 skills。
 
-| What you're doing | Command | Key principle |
-|-------------------|---------|---------------|
-| Define what to build | `/spec` | Spec before code |
-| Plan how to build it | `/plan` | Small, atomic tasks |
-| Build incrementally | `/build` | One slice at a time |
-| Prove it works | `/test` | Tests are proof |
-| Review before merge | `/review` | Improve code health |
-| Audit web performance | `/webperf` | Measure before you optimize |
-| Simplify the code | `/code-simplify` | Clarity over cleverness |
-| Ship to production | `/ship` | Faster is safer |
+| 你在做什麼 | 指令 | 核心原則 |
+|-----------|------|---------|
+| 定義要做什麼 | `/spec` | 先有規格再寫程式 |
+| 規劃如何實作 | `/plan` | 小而原子化的任務 |
+| 漸進式建構 | `/build` | 一次只做一片 |
+| 證明它能運作 | `/test` | 測試即證據 |
+| 合併前審查 | `/review` | 提升程式碼健康度 |
+| 網頁效能稽核 | `/webperf` | 先量測再優化 |
+| 簡化程式碼 | `/code-simplify` | 清晰勝於聰明 |
+| 部署上線 | `/ship` | 越快越安全 |
 
-Want fewer manual steps once the spec exists? **`/build auto`** generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping *between* tasks, not the verification: every task is still test-driven and committed individually, and it pauses on failures or risky steps.
+想在規格完成後減少手動步驟？**`/build auto`** 會自動產生計畫並在一次核准的流程中實作所有任務 — 你核准計畫一次，後續它就會自主執行。它移除的是任務「之間」的人為干預，並非驗證本身：每個任務仍會以 TDD 進行並各自獨立提交，遇到失敗或高風險步驟時會暫停。
 
-Skills also activate automatically based on what you're doing — designing an API triggers `api-and-interface-design`, building UI triggers `frontend-ui-engineering`, and so on.
+Skills 也會根據你正在做的事自動啟用 — 在設計 API 時會觸發 `api-and-interface-design`，在建構 UI 時會觸發 `frontend-ui-engineering`，依此類推。
 
 ---
 
-## Quick Start
+## 快速開始
 
 <details>
-<summary><b>Claude Code (recommended)</b></summary>
+<summary><b>Claude Code（推薦）</b></summary>
 
-**Marketplace install:**
+**透過 Marketplace 安裝：**
 
 ```
 /plugin marketplace add addyosmani/agent-skills
 /plugin install agent-skills@addy-agent-skills
 ```
 
-> **SSH errors?** The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either [add your SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) or use the full HTTPS URL to force the HTTPS cloning:
+Install for you (user scope) `~/.claude/ (全域家目錄)`  
+Install for all collaborators on this repository (project scope) `<repo>/.claude/settings.json`  
+Install for you, in this repo only (local scope) `<repo>/.claude/settings.local.json (不要進版控) `    
+
+> **遇到 SSH 錯誤？** Marketplace 預設透過 SSH clone repo。如果你的 GitHub 未設定 SSH 金鑰，請[新增 SSH 金鑰](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)，或改用完整的 HTTPS URL 強制以 HTTPS clone：
 > ```bash
 > /plugin marketplace add https://github.com/addyosmani/agent-skills.git
 > /plugin install agent-skills@addy-agent-skills
 > ```
 
-**Local / development:**
+**本機 / 開發模式：**
 
 ```bash
 git clone https://github.com/addyosmani/agent-skills.git
@@ -70,22 +77,22 @@ claude --plugin-dir /path/to/agent-skills
 <details>
 <summary><b>Cursor</b></summary>
 
-Copy any `SKILL.md` into `.cursor/rules/`, or reference the full `skills/` directory. See [docs/cursor-setup.md](docs/cursor-setup.md).
+將任何 `SKILL.md` 複製到 `.cursor/rules/`，或直接引用整個 `skills/` 目錄。詳見 [docs/cursor-setup.md](docs/cursor-setup.md)。
 
 </details>
 
 <details>
 <summary><b>Antigravity CLI</b></summary>
 
-Install as a native plugin for skills, subagents, and slash commands. See [docs/antigravity-setup.md](docs/antigravity-setup.md).
+以原生 plugin 方式安裝 skills、subagents 與 slash commands。詳見 [docs/antigravity-setup.md](docs/antigravity-setup.md)。
 
-**Install from the repo:**
+**從 repo 安裝：**
 
 ```bash
 agy plugin install https://github.com/addyosmani/agent-skills.git
 ```
 
-**Install from a local clone:**
+**從本機 clone 安裝：**
 
 ```bash
 git clone https://github.com/addyosmani/agent-skills.git
@@ -97,15 +104,15 @@ agy plugin install ./agent-skills
 <details>
 <summary><b>Gemini CLI</b></summary>
 
-Install as native skills for auto-discovery, or add to `GEMINI.md` for persistent context. See [docs/gemini-cli-setup.md](docs/gemini-cli-setup.md).
+以原生 skills 安裝以支援自動探索，或加入 `GEMINI.md` 作為持久 context。詳見 [docs/gemini-cli-setup.md](docs/gemini-cli-setup.md)。
 
-**Install from the repo:**
+**從 repo 安裝：**
 
 ```bash
 gemini skills install https://github.com/addyosmani/agent-skills.git --path skills
 ```
 
-**Install from a local clone:**
+**從本機 clone 安裝：**
 
 ```bash
 gemini skills install ./agent-skills/skills/
@@ -116,140 +123,138 @@ gemini skills install ./agent-skills/skills/
 <details>
 <summary><b>Windsurf</b></summary>
 
-Add skill contents to your Windsurf rules configuration. See [docs/windsurf-setup.md](docs/windsurf-setup.md).
+將 skill 內容加入 Windsurf 的 rules 設定。詳見 [docs/windsurf-setup.md](docs/windsurf-setup.md)。
 
 </details>
 
 <details>
 <summary><b>OpenCode</b></summary>
 
-Uses agent-driven skill execution via AGENTS.md and the `skill` tool.
+透過 AGENTS.md 與 `skill` 工具，以 agent 驅動的方式執行 skills。
 
-See [docs/opencode-setup.md](docs/opencode-setup.md).
+詳見 [docs/opencode-setup.md](docs/opencode-setup.md)。
 
 </details>
 
 <details>
 <summary><b>GitHub Copilot</b></summary>
 
-Use agent definitions from `agents/` as Copilot personas and skill content in `.github/copilot-instructions.md`. See [docs/copilot-setup.md](docs/copilot-setup.md).
+將 `agents/` 中的 agent 定義作為 Copilot 角色使用，並將 skill 內容放入 `.github/copilot-instructions.md`。詳見 [docs/copilot-setup.md](docs/copilot-setup.md)。
 
 </details>
 
 <details>
-  <summary><b>Kiro IDE & CLI </b></summary>
-  Skills for Kiro reside under ".kiro/skills/" and can be stored under Project or Global level. Kiro also supports Agents.md. See Kiro docs at https://kiro.dev/docs/skills/
+  <summary><b>Kiro IDE & CLI</b></summary>
+  Kiro 的 skills 放在 ".kiro/skills/" 之下，可以儲存在 Project 或 Global 層級。Kiro 亦支援 Agents.md。詳見 Kiro 官方文件：https://kiro.dev/docs/skills/
 </details>
 
 <details>
-<summary><b>Codex / Other Agents</b></summary>
+<summary><b>Codex / 其他 Agents</b></summary>
 
-Skills are plain Markdown - they work with any agent that accepts system prompts or instruction files. See [docs/getting-started.md](docs/getting-started.md).
+Skills 是純 Markdown — 與任何能接受 system prompt 或 instruction 檔案的 agent 都相容。詳見 [docs/getting-started.md](docs/getting-started.md)。
 
 </details>
 
+---
 
+## 全部 24 個 Skills
+
+上述指令是入口。整個 pack 共有 24 個 skills — 23 個生命週期 skills 加上 `using-agent-skills` 這一個 meta skill。每一個 skill 都是包含步驟、驗證關卡與反合理化（anti-rationalization）表的結構化工作流程。你也可以直接引用任何一個 skill。
+
+### Meta — 找出該套用哪個 skill
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [using-agent-skills](skills/using-agent-skills/SKILL.md) | 將輸入的工作對應到正確的 skill 工作流程，並定義共用的運作規則 | 開啟新一輪會話或決定該套用哪個 skill 時 |
+
+### Define — 釐清要做什麼
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [interview-me](skills/interview-me/SKILL.md) | 一次問一題的訪談式釐清，挖出使用者真正想要的（而非他自以為該要的），直到信心約 95% | 需求過於模糊，或使用者明確表示「interview me / grill me」時 |
+| [idea-refine](skills/idea-refine/SKILL.md) | 結構化的發散／收斂思考，把模糊概念轉成具體提案 | 你手上有粗略概念但需要進一步探索 |
+| [spec-driven-development](skills/spec-driven-development/SKILL.md) | 在動工前先寫一份涵蓋目標、指令、結構、程式風格、測試與邊界的 PRD | 開啟新專案、新功能或重大變更 |
+
+### Plan — 拆解任務
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | 將規格拆解為小、可驗證、具備驗收標準與相依順序的任務 | 已有規格、需要拆成可實作單位 |
+
+### Build — 撰寫程式
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [incremental-implementation](skills/incremental-implementation/SKILL.md) | 薄垂直切片 — 實作、測試、驗證、提交。Feature flag、安全預設值、易回滾的變更 | 任何影響超過一個檔案的變更 |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | Red-Green-Refactor、測試金字塔（80/15/5）、測試規模、DAMP over DRY、Beyonce 規則、瀏覽器測試 | 實作邏輯、修 bug 或改變行為時 |
+| [context-engineering](skills/context-engineering/SKILL.md) | 在對的時間給 agent 對的資訊 — rules 檔、context packing、MCP 整合 | 開啟新會話、切換任務，或產出品質下降時 |
+| [source-driven-development](skills/source-driven-development/SKILL.md) | 任何 framework 決策都要以官方文件為依據 — 查證、引用、標記未驗證項 | 你需要任何 framework／library 都有權威依據與引用 |
+| [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | 對每個非平凡決策進行對抗式 fresh-context 審查 — CLAIM → EXTRACT → DOUBT → RECONCILE → STOP，並可選擇授權跨模型升級 | 風險高（production、安全、不可逆）、不熟的程式碼、或現在驗證一個自信的輸出比後續除錯便宜得多 |
+| [frontend-ui-engineering](skills/frontend-ui-engineering/SKILL.md) | 元件架構、設計系統、狀態管理、響應式設計、WCAG 2.1 AA 無障礙 | 建構或修改面向使用者的介面時 |
+| [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Contract-first、Hyrum's Law、One-Version Rule、錯誤語意、邊界驗證 | 設計 API、模組邊界或公開介面時 |
+
+### Verify — 證明它能跑
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [browser-testing-with-devtools](skills/browser-testing-with-devtools/SKILL.md) | 透過 Chrome DevTools MCP 取得即時 runtime 資料 — DOM 檢視、console log、network trace、效能 profiling | 建構或除錯任何在瀏覽器中執行的東西 |
+| [debugging-and-error-recovery](skills/debugging-and-error-recovery/SKILL.md) | 五步驟 triage：重現、定位、縮小、修正、防護。Stop-the-line 規則、安全 fallback | 測試失敗、build 壞掉或行為異常時 |
+
+### Review — 合併前的品質關卡
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [code-review-and-quality](skills/code-review-and-quality/SKILL.md) | 五軸審查、change sizing（約 100 行）、嚴重度標籤（Nit/Optional/FYI）、審查速度規範、拆分策略 | 合併任何變更之前 |
+| [code-simplification](skills/code-simplification/SKILL.md) | Chesterton's Fence、500 行法則，在不改變行為的前提下降低複雜度 | 程式能跑但比應有的更難讀、更難維護時 |
+| [security-and-hardening](skills/security-and-hardening/SKILL.md) | OWASP Top 10 防護、認證模式、secret 管理、相依套件稽核、三層邊界系統 | 處理使用者輸入、認證、資料儲存或外部整合時 |
+| [performance-optimization](skills/performance-optimization/SKILL.md) | 量測優先 — Core Web Vitals 目標、profiling 流程、bundle 分析、反模式偵測 | 有效能要求或懷疑出現退步時 |
+
+### Ship — 有把握地交付
+
+| Skill | 功能 | 使用時機 |
+|-------|------|---------|
+| [git-workflow-and-versioning](skills/git-workflow-and-versioning/SKILL.md) | Trunk-based development、原子提交、change sizing（約 100 行）、commit-as-save-point 模式 | 進行任何程式變更時（永遠） |
+| [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md) | Shift Left、Faster is Safer、feature flag、品質關卡 pipeline、失敗回饋迴路 | 建立或修改 build／deploy pipeline 時 |
+| [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md) | 「程式即負債」思維、強制 vs 建議性棄用、遷移模式、殭屍程式移除 | 移除舊系統、遷移使用者或下架功能時 |
+| [documentation-and-adrs](skills/documentation-and-adrs/SKILL.md) | Architecture Decision Records、API 文件、行內註解標準 — 記錄「為什麼」 | 做架構決策、改 API、或推出新功能時 |
+| [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | 結構化 logging、RED 指標、OpenTelemetry tracing、症狀導向告警 — 邊做邊埋點 | 加入 telemetry，或要部署任何 production 服務時 |
+| [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | 上線前 checklist、feature flag 生命週期、漸進式 rollout、回滾流程、監控設置 | 準備部署到 production 時 |
 
 ---
 
-## All 24 Skills
+## Agent 角色（Personas）
 
-The commands above are entry points. The pack includes 24 skills total — 23 lifecycle skills plus the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
+預先配置的專家角色，用於針對性審查：
 
-### Meta - Discover which skill applies
+| Agent | 角色 | 觀點 |
+|-------|------|------|
+| [code-reviewer](agents/code-reviewer.md) | Senior Staff Engineer | 以「staff engineer 會核准嗎？」的標準執行五軸 code review |
+| [test-engineer](agents/test-engineer.md) | QA Specialist | 測試策略、覆蓋率分析與 Prove-It 模式 |
+| [security-auditor](agents/security-auditor.md) | Security Engineer | 漏洞偵測、威脅模型、OWASP 評估 |
+| [web-performance-auditor](agents/web-performance-auditor.md) | Web Performance Engineer | Core Web Vitals 稽核，含 Quick/Deep 模式與指標誠實規範；透過 `/webperf` 執行 |
 
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [using-agent-skills](skills/using-agent-skills/SKILL.md) | Maps incoming work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
-
-### Define - Clarify what to build
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [interview-me](skills/interview-me/SKILL.md) | One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence | The ask is underspecified, or the user invokes "interview me" / "grill me" |
-| [idea-refine](skills/idea-refine/SKILL.md) | Structured divergent/convergent thinking to turn vague ideas into concrete proposals | You have a rough concept that needs exploration |
-| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Write a PRD covering objectives, commands, structure, code style, testing, and boundaries before any code | Starting a new project, feature, or significant change |
-
-### Plan - Break it down
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) | Decompose specs into small, verifiable tasks with acceptance criteria and dependency ordering | You have a spec and need implementable units |
-
-### Build - Write the code
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [incremental-implementation](skills/incremental-implementation/SKILL.md) | Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes | Any change touching more than one file |
-| [test-driven-development](skills/test-driven-development/SKILL.md) | Red-Green-Refactor, test pyramid (80/15/5), test sizes, DAMP over DRY, Beyonce Rule, browser testing | Implementing logic, fixing bugs, or changing behavior |
-| [context-engineering](skills/context-engineering/SKILL.md) | Feed agents the right information at the right time - rules files, context packing, MCP integrations | Starting a session, switching tasks, or when output quality drops |
-| [source-driven-development](skills/source-driven-development/SKILL.md) | Ground every framework decision in official documentation - verify, cite sources, flag what's unverified | You want authoritative, source-cited code for any framework or library |
-| [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP, with optional user-authorized cross-model escalation | Stakes are high (production, security, irreversible), working in unfamiliar code, or a confident output is cheaper to verify now than to debug later |
-| [frontend-ui-engineering](skills/frontend-ui-engineering/SKILL.md) | Component architecture, design systems, state management, responsive design, WCAG 2.1 AA accessibility | Building or modifying user-facing interfaces |
-| [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation | Designing APIs, module boundaries, or public interfaces |
-
-### Verify - Prove it works
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [browser-testing-with-devtools](skills/browser-testing-with-devtools/SKILL.md) | Chrome DevTools MCP for live runtime data - DOM inspection, console logs, network traces, performance profiling | Building or debugging anything that runs in a browser |
-| [debugging-and-error-recovery](skills/debugging-and-error-recovery/SKILL.md) | Five-step triage: reproduce, localize, reduce, fix, guard. Stop-the-line rule, safe fallbacks | Tests fail, builds break, or behavior is unexpected |
-
-### Review - Quality gates before merge
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [code-review-and-quality](skills/code-review-and-quality/SKILL.md) | Five-axis review, change sizing (~100 lines), severity labels (Nit/Optional/FYI), review speed norms, splitting strategies | Before merging any change |
-| [code-simplification](skills/code-simplification/SKILL.md) | Chesterton's Fence, Rule of 500, reduce complexity while preserving exact behavior | Code works but is harder to read or maintain than it should be |
-| [security-and-hardening](skills/security-and-hardening/SKILL.md) | OWASP Top 10 prevention, auth patterns, secrets management, dependency auditing, three-tier boundary system | Handling user input, auth, data storage, or external integrations |
-| [performance-optimization](skills/performance-optimization/SKILL.md) | Measure-first approach - Core Web Vitals targets, profiling workflows, bundle analysis, anti-pattern detection | Performance requirements exist or you suspect regressions |
-
-### Ship - Deploy with confidence
-
-| Skill | What It Does | Use When |
-|-------|-------------|----------|
-| [git-workflow-and-versioning](skills/git-workflow-and-versioning/SKILL.md) | Trunk-based development, atomic commits, change sizing (~100 lines), the commit-as-save-point pattern | Making any code change (always) |
-| [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md) | Shift Left, Faster is Safer, feature flags, quality gate pipelines, failure feedback loops | Setting up or modifying build and deploy pipelines |
-| [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md) | Code-as-liability mindset, compulsory vs advisory deprecation, migration patterns, zombie code removal | Removing old systems, migrating users, or sunsetting features |
-| [documentation-and-adrs](skills/documentation-and-adrs/SKILL.md) | Architecture Decision Records, API docs, inline documentation standards - document the *why* | Making architectural decisions, changing APIs, or shipping features |
-| [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md) | Structured logging, RED metrics, OpenTelemetry tracing, symptom-based alerting - instrument as you build | Adding telemetry, or shipping anything that runs in production |
-| [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | Pre-launch checklists, feature flag lifecycle, staged rollouts, rollback procedures, monitoring setup | Preparing to deploy to production |
+詳見 [docs/agents.md](docs/agents.md) 了解決策矩陣、調度規則，以及這些角色如何與 skills 和 slash commands 組合運用。
 
 ---
 
-## Agent Personas
+## 參考用 Checklist
 
-Pre-configured specialist personas for targeted reviews:
+skills 在需要時會引入的快速參考資料：
 
-| Agent | Role | Perspective |
-|-------|------|-------------|
-| [code-reviewer](agents/code-reviewer.md) | Senior Staff Engineer | Five-axis code review with "would a staff engineer approve this?" standard |
-| [test-engineer](agents/test-engineer.md) | QA Specialist | Test strategy, coverage analysis, and the Prove-It pattern |
-| [security-auditor](agents/security-auditor.md) | Security Engineer | Vulnerability detection, threat modeling, OWASP assessment |
-| [web-performance-auditor](agents/web-performance-auditor.md) | Web Performance Engineer | Core Web Vitals audit with Quick/Deep modes and a metric-honesty rule; run it via `/webperf` |
-
-See [docs/agents.md](docs/agents.md) for the decision matrix, orchestration rules, and how personas compose with skills and slash commands.
-
----
-
-## Reference Checklists
-
-Quick-reference material that skills pull in when needed:
-
-| Reference | Covers |
-|-----------|--------|
-| [testing-patterns.md](references/testing-patterns.md) | Test structure, naming, mocking, React/API/E2E examples, anti-patterns |
-| [security-checklist.md](references/security-checklist.md) | Pre-commit checks, auth, input validation, headers, CORS, OWASP Top 10 |
-| [performance-checklist.md](references/performance-checklist.md) | Core Web Vitals targets, frontend/backend checklists, measurement commands |
-| [accessibility-checklist.md](references/accessibility-checklist.md) | Keyboard nav, screen readers, visual design, ARIA, testing tools |
-| [observability-checklist.md](references/observability-checklist.md) | On-call questions, structured logging, RED/USE metrics, tracing, symptom-based alerting, pre-launch gate |
-| [orchestration-patterns.md](references/orchestration-patterns.md) | Endorsed multi-persona orchestration patterns, anti-patterns, and the "personas don't invoke personas" rule |
+| 參考檔 | 涵蓋內容 |
+|--------|---------|
+| [testing-patterns.md](references/testing-patterns.md) | 測試結構、命名、mocking、React/API/E2E 範例、反模式 |
+| [security-checklist.md](references/security-checklist.md) | Pre-commit 檢查、認證、輸入驗證、HTTP headers、CORS、OWASP Top 10 |
+| [performance-checklist.md](references/performance-checklist.md) | Core Web Vitals 目標、前後端 checklist、量測指令 |
+| [accessibility-checklist.md](references/accessibility-checklist.md) | 鍵盤導覽、螢幕閱讀器、視覺設計、ARIA、測試工具 |
+| [observability-checklist.md](references/observability-checklist.md) | On-call 問題、結構化 logging、RED/USE 指標、tracing、症狀導向告警、上線前關卡 |
+| [orchestration-patterns.md](references/orchestration-patterns.md) | 認可的多角色調度模式、反模式，以及「persona 不能呼叫 persona」原則 |
 
 ---
 
-## How Skills Work
+## Skills 如何運作
 
-Every skill follows a consistent anatomy:
+每個 skill 都遵循一致的結構：
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -257,32 +262,32 @@ Every skill follows a consistent anatomy:
 │                                                 │
 │  ┌─ Frontmatter ─────────────────────────────┐  │
 │  │ name: lowercase-hyphen-name               │  │
-│  │ description: Guides agents through [task].│  │
+│  │ description: 引導 agent 處理 [任務]。     │  │
 │  │              Use when…                    │  │
-│  └───────────────────────────────────────────┘  │                                                                                                
-│  Overview         → What this skill does        │
-│  When to Use      → Triggering conditions       │
-│  Process          → Step-by-step workflow       │
-│  Rationalizations → Excuses + rebuttals         │
-│  Red Flags        → Signs something's wrong     │
-│  Verification     → Evidence requirements       │
+│  └───────────────────────────────────────────┘  │
+│  Overview         → 這個 skill 做什麼            │
+│  When to Use      → 觸發條件                     │
+│  Process          → 步驟式工作流程               │
+│  Rationalizations → 常見藉口 + 反駁              │
+│  Red Flags        → 出問題的徵兆                 │
+│  Verification     → 證據要求                     │
 └─────────────────────────────────────────────────┘
 ```
 
-**Key design choices:**
+**核心設計選擇：**
 
-- **Process, not prose.** Skills are workflows agents follow, not reference docs they read. Each has steps, checkpoints, and exit criteria.
-- **Anti-rationalization.** Every skill includes a table of common excuses agents use to skip steps (e.g., "I'll add tests later") with documented counter-arguments.
-- **Verification is non-negotiable.** Every skill ends with evidence requirements - tests passing, build output, runtime data. "Seems right" is never sufficient.
-- **Progressive disclosure.** The `SKILL.md` is the entry point. Supporting references load only when needed, keeping token usage minimal.
+- **流程，而非散文。** Skills 是 agent 要遵循的工作流程，不是給人讀的參考文件。每個都有步驟、檢查點與退出條件。
+- **反合理化。** 每個 skill 都列出常被用來跳過步驟的藉口（例如「之後再加測試」），並附上反駁論點。
+- **驗證不可妥協。** 每個 skill 的結尾都要求證據 — 測試通過、build 輸出、runtime 資料。「看起來對」永遠不算數。
+- **漸進式揭露。** `SKILL.md` 是入口，輔助參考只在需要時載入，將 token 用量壓到最低。
 
 ---
 
-## Project Structure
+## 專案結構
 
 ```
 agent-skills/
-├── skills/                            # 24 skills (23 lifecycle + 1 meta)
+├── skills/                            # 24 個 skills（23 個生命週期 + 1 個 meta）
 │   ├── interview-me/                  #   Define
 │   ├── idea-refine/                   #   Define
 │   ├── spec-driven-development/       #   Define
@@ -297,7 +302,7 @@ agent-skills/
 │   ├── browser-testing-with-devtools/ #   Verify
 │   ├── debugging-and-error-recovery/  #   Verify
 │   ├── code-review-and-quality/       #   Review
-│   ├── code-simplification/          #   Review
+│   ├── code-simplification/           #   Review
 │   ├── security-and-hardening/        #   Review
 │   ├── performance-optimization/      #   Review
 │   ├── git-workflow-and-versioning/   #   Ship
@@ -306,43 +311,43 @@ agent-skills/
 │   ├── documentation-and-adrs/        #   Ship
 │   ├── observability-and-instrumentation/ # Ship
 │   ├── shipping-and-launch/           #   Ship
-│   └── using-agent-skills/            #   Meta: how to use this pack
-├── agents/                            # 4 specialist personas
-├── references/                        # 5 supplementary checklists
-├── hooks/                             # Session lifecycle hooks
-├── .claude/commands/                  # 8 slash commands (Claude Code)
-├── .gemini/commands/                  # 8 slash commands (Gemini CLI)
-├── commands/                          # 8 slash commands (Antigravity CLI)
+│   └── using-agent-skills/            #   Meta：如何使用這個 pack
+├── agents/                            # 4 個專家角色
+├── references/                        # 5 份輔助 checklist
+├── hooks/                             # 會話生命週期 hooks
+├── .claude/commands/                  # 8 個 slash 指令（Claude Code）
+├── .gemini/commands/                  # 8 個 slash 指令（Gemini CLI）
+├── commands/                          # 8 個 slash 指令（Antigravity CLI）
 ├── plugin.json                        # Antigravity plugin manifest
-└── docs/                              # Setup guides per tool
+└── docs/                              # 各工具的設置指南
 ```
 
 ---
 
-## Why Agent Skills?
+## 為什麼需要 Agent Skills？
 
-AI coding agents default to the shortest path - which often means skipping specs, tests, security reviews, and the practices that make software reliable. Agent Skills gives agents structured workflows that enforce the same discipline senior engineers bring to production code.
+AI 程式設計代理預設會走最短路徑 — 通常意味著跳過規格、測試、安全審查，以及那些讓軟體可靠的實踐。Agent Skills 給 agent 一套結構化工作流程，迫使它套用資深工程師在 production code 上會有的同樣紀律。
 
-Each skill encodes hard-won engineering judgment: *when* to write a spec, *what* to test, *how* to review, and *when* to ship. These aren't generic prompts - they're the kind of opinionated, process-driven workflows that separate production-quality work from prototype-quality work.
+每個 skill 都封裝了得來不易的工程判斷：何時要寫規格、要測什麼、如何審查、何時可以出貨。這些不是通用 prompt — 而是把產品級工作與原型級工作區分開來的、以流程為核心的「有立場」的工作流程。
 
-Skills bake in best practices from Google's engineering culture — including concepts from [Software Engineering at Google](https://abseil.io/resources/swe-book) and Google's [engineering practices guide](https://google.github.io/eng-practices/). You'll find Hyrum's Law in API design, the Beyonce Rule and test pyramid in testing, change sizing and review speed norms in code review, Chesterton's Fence in simplification, trunk-based development in git workflow, Shift Left and feature flags in CI/CD, and a dedicated deprecation skill treating code as a liability. These aren't abstract principles — they're embedded directly into the step-by-step workflows agents follow.
-
----
-
-## How it compares
-
-Wondering how this stacks up against [Superpowers](https://github.com/obra/superpowers) or [Matt Pocock's skills](https://github.com/mattpocock/skills)? See **[docs/comparison.md](docs/comparison.md)** for an honest, side-by-side look at how the three are shaped differently and when to reach for each — including a link to a controlled [head-to-head experiment](https://www.linkedin.com/pulse/superpowers-vs-agent-skills-faster-shipping-safer-reasoning-om-mishra-dzakf/).
+Skills 內建了取自 Google 工程文化的最佳實踐 — 包含 [Software Engineering at Google](https://abseil.io/resources/swe-book) 與 Google [engineering practices guide](https://google.github.io/eng-practices/) 中的概念。你會在 API 設計裡看到 Hyrum's Law、在測試裡看到 Beyonce 規則與測試金字塔、在 code review 裡看到 change sizing 與審查速度規範、在簡化裡看到 Chesterton's Fence、在 git workflow 裡看到 trunk-based development、在 CI/CD 裡看到 Shift Left 與 feature flag，並有專門的 deprecation skill 把程式碼視為負債。這些並非抽象原則 — 它們被直接嵌入到 agent 要走的步驟式工作流程裡。
 
 ---
 
-## Contributing
+## 與其他方案比較
 
-Skills should be **specific** (actionable steps, not vague advice), **verifiable** (clear exit criteria with evidence requirements), **battle-tested** (based on real workflows), and **minimal** (only what's needed to guide the agent).
-
-See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the format specification and [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+想知道它與 [Superpowers](https://github.com/obra/superpowers) 或 [Matt Pocock 的 skills](https://github.com/mattpocock/skills) 怎麼比？請看 **[docs/comparison.md](docs/comparison.md)**，裡面誠實地並排說明三者形狀的差異與適用時機 — 也附上了一篇受控的[對照實驗](https://www.linkedin.com/pulse/superpowers-vs-agent-skills-faster-shipping-safer-reasoning-om-mishra-dzakf/)連結。
 
 ---
 
-## License
+## 貢獻
 
-MIT - use these skills in your projects, teams, and tools.
+好的 skill 應該是：**具體**（可執行步驟，而非模糊建議）、**可驗證**（有清楚的退出條件與證據要求）、**經實戰驗證**（基於真實工作流程），以及**極簡**（只放引導 agent 所需的內容）。
+
+格式規範請見 [docs/skill-anatomy.md](docs/skill-anatomy.md)，貢獻指南請見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
+## 授權
+
+MIT — 你可以自由地在你的專案、團隊與工具中使用這些 skills。
